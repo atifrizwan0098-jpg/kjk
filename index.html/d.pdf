@@ -1,0 +1,319 @@
+from fpdf import FPDF
+
+class PDF(FPDF):
+    def header(self):
+        self.set_font('Arial', 'B', 12)
+        self.cell(0, 10, "Aqib's Graphic Design Portfolio - Code", 0, 1, 'C')
+        self.ln(5)
+
+    def footer(self):
+        self.set_y(-15)
+        self.set_font('Arial', 'I', 8)
+        self.cell(0, 10, f'Sahifa {self.page_no()}', 0, 0, 'C')
+
+pdf = PDF('P', 'mm', 'A4')
+pdf.add_page()
+
+# Font chhota karte hain taake zyada code ek page mein aaye
+pdf.set_font("Courier", size=5)
+
+# Aapka poora HTML+CSS code yahan paste karen (triple quotes mein)
+code = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aqib's Graphic Design Portfolio</title>
+  <style>
+    /* ... Your CSS goes here ... (PASTED FROM ABOVE) */
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .section {
+        padding: 20px;
+      }
+      .work-gallery,
+      .thumbnail-gallery {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 30px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      .top-photo img {
+        max-width: 120px;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #b30000;
+      color: white;
+      line-height: 1.6;
+      padding-top: 60px;
+    }
+
+    .top-photo {
+      width: 100%;
+      text-align: center;
+      background-color: #660000;
+      padding: 20px 0;
+    }
+
+    .top-photo img {
+      max-width: 180px;
+      height: auto;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #ac9898ff, #a00000);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar a:hover {
+      background-color: #ffffff30;
+      color: #ffcccb;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background-color: #990000;
+      animation: slideIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    .section {
+      padding: 40px 60px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .section ul {
+      list-style: square;
+      margin-left: 20px;
+    }
+
+    .section a {
+      color: #ffcccb;
+      text-decoration: none;
+    }
+
+    .section a:hover {
+      text-decoration: underline;
+    }
+
+    .work-gallery,
+    .thumbnail-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .work-item,
+    .thumb-item {
+      flex: 1 1 250px;
+      max-width: 300px;
+      border: 3px solid white;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .thumb-item {
+      border: 2px solid white;
+    }
+
+    .work-item img,
+    .thumb-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .work-item:hover,
+    .thumb-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-photo">
+    <img src="PAK.jpg" alt="Aqib - Graphic Designer" />
+  </div>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#my-work">My Work</a></li>
+      <li><a href="#thumbnails">Thumbnail Design</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Welcome to My Portfolio</h1>
+    <p>I'm Aqib, a passionate graphic designer.</p>
+  </header>
+
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>Hello! I’m Aqib, a passionate graphic designer dedicated to creating compelling visual content. I specialize in branding, digital design, and creative solutions that help businesses and individuals stand out.</p>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <ul>
+      <li>Logo & Branding Design</li>
+      <li>Digital & Print Design (Posters, Flyers, Brochures)</li>
+      <li>Social Media Graphics & Content Creation</li>
+      <li>Adobe Creative Suite (Photoshop, Illustrator, InDesign)</li>
+      <li>Typography & Layout Design</li>
+      <li>Photo Editing & Retouching</li>
+    </ul>
+  </section>
+
+  <section id="my-work" class="section">
+    <h2>Many Design</h2>
+    <div class="work-gallery">
+      <div class="work-item"><img src="shirt1.jpg" alt="Design 1" /></div>
+      <div class="work-item"><img src="poster2.jpg" alt="Design 2" /></div>
+      <div class="work-item"><img src="logo2.jpg" alt="Design 3" /></div>
+    </div>
+  </section>
+
+  <section id="thumbnails" class="section">
+    <h2>Thumbnail Design</h2>
+    <div class="thumbnail-gallery">
+      <div class="thumb-item"><img src="thum 1.jpg" alt="Thumbnail Design 1" /></div>
+      <div class="thumb-item"><img src="thum2.jpg" alt="Thumbnail Design 2" /></div>
+    </div>
+  </section>
+
+  <section id="posters" class="section">
+    <h2>Poster Design</h2>
+    <div class="thumbnail-gallery">
+      <div class="thumb-item"><img src="poster1.jpg" alt="Poster 1" /></div>
+      <div class="thumb-item"><img src="poster2.jpg" alt="Poster 2" /></div>
+    </div>
+  </section>
+
+  <section id="social-media" class="section">
+    <h2>Social Media Design</h2>
+    <div class="thumbnail-gallery">
+      <div class="thumb-item"><img src="social-media-design-service.jpg" alt="Social 1" /></div>
+      <div class="thumb-item"><img src="o.jpg" alt="Social 2" /></div>
+    </div>
+  </section>
+
+  <section id="sublimation" class="section">
+    <h2>Sublimation Design</h2>
+    <div class="thumbnail-gallery">
+      <div class="thumb-item"><img src="shirt2.jpg" alt="Sublimation 1" /></div>
+      <div class="thumb-item"><img src="shirt1.jpg" alt="Sublimation 2" /></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Design Projects</h2>
+    <ul>
+      <li>Logo design for [Client/Project Name]</li>
+      <li>Social media campaigns and graphics for [Brand/Company]</li>
+      <li>Flyers and posters for events and businesses</li>
+      <li>Branding and identity materials including business cards</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Software Expertise</h2>
+    <ul>
+      <li>Adobe Photoshop</li>
+      <li>Adobe Illustrator</li>
+      <li>Adobe InDesign</li>
+      <li>CorelDRAW</li>
+      <li>Canva</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:aqib.email@example.com">aqib.email@example.com</a></p>
+    <p>Phone: +123-456-7890</p>
+    <p>Instagram: <a href="https://instagram.com/aqib.designer" target="_blank">@aqib.designer</a></p>
+    <p>Behance: <a href="https://behance.net/aqibdesigner" target="_blank">behance.net/aqibdesigner</a></p>
+  </section>
+
+</body>
+</html>"""
+
+# Har line ko add karte hain
+for line in code.split('\n'):
+    pdf.multi_cell(0, 3, line)
+
+pdf.output("aqib_portfolio_code_single_page.pdf")
